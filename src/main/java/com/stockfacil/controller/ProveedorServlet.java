@@ -86,7 +86,7 @@ public class ProveedorServlet extends HttpServlet {
             if (p.getNombre().isEmpty()) {
                 errores.add("El nombre es obligatorio.");
             } else if (dao.existeNombre(p.getNombre(), p.getIdProveedor())) {
-                errores.add("Ya existe una proveedor con ese nombre.");   // RN-01
+                errores.add("Ya existe un proveedor con ese nombre.");   // RN-01
             }
             
             if (p.getCedulaJuridica().isEmpty()) {

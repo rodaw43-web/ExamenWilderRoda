@@ -1,11 +1,8 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package com.stockfacil.dao;
 
 import com.stockfacil.config.Conexion;
 import com.stockfacil.model.Categoria;
+import com.stockfacil.model.ResumenCategoria;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -14,12 +11,14 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Semana 6. Todo el SQL de la tabla categoria.
+ */
 public class CategoriaDAO {
 
-    public List<Categoria> lista() throws SQLException {
+    public List<Categoria> listar() throws SQLException {
         String sql = "SELECT * FROM categoria ORDER BY nombre";
         List<Categoria> lista = new ArrayList<>();
-
         try (Connection con = Conexion.obtener(); PreparedStatement ps = con.prepareStatement(sql); ResultSet rs = ps.executeQuery()) {
             while (rs.next()) {
                 lista.add(mapear(rs));
@@ -28,24 +27,23 @@ public class CategoriaDAO {
         return lista;
     }
 
-    
-    public List<Categoria> listarActivas() throws SQLException{
+    public List<Categoria> listarActivas() throws SQLException {
         String sql = "SELECT * FROM CATEGORIA WHERE ACTIVO = 1 ORDER BY NOMBRE";
         List<Categoria> lista = new ArrayList<>();
-        try(Connection con = Conexion.obtener();
-            PreparedStatement ps = con.prepareStatement(sql);
-            ResultSet rs = ps.executeQuery()){
-            while(rs.next()){
+        try (Connection con = Conexion.obtener(); PreparedStatement ps = con.prepareStatement(sql); ResultSet rs = ps.executeQuery()) {
+            while (rs.next()) {
                 lista.add(mapear(rs));
             }
         }
         return lista;
     }
-    
+
+    /**
+     * Reto A: categorías cuyo nombre contiene el texto buscado.
+     */
     public List<Categoria> buscar(String texto) throws SQLException {
         String sql = "SELECT * FROM categoria WHERE nombre LIKE ? ORDER BY nombre";
         List<Categoria> lista = new ArrayList<>();
-
         try (Connection con = Conexion.obtener(); PreparedStatement ps = con.prepareStatement(sql)) {
             ps.setString(1, "%" + texto + "%");
             try (ResultSet rs = ps.executeQuery()) {
@@ -55,15 +53,6 @@ public class CategoriaDAO {
             }
         }
         return lista;
-    }
-
-    private Categoria mapear(ResultSet rs) throws SQLException {
-        Categoria c = new Categoria();
-        c.setIdCategoria(rs.getInt("id_categoria"));
-        c.setNombre(rs.getString("nombre"));
-        c.setDescripcion(rs.getString("descripcion"));
-        c.setActivo(rs.getBoolean("activo"));
-        return c;
     }
 
     public Categoria buscarPorId(int id) throws SQLException {
@@ -122,4 +111,43 @@ public class CategoriaDAO {
         }
     }
 
+    /**
+     * Semana 12, reporte 3: cuántos productos, unidadades y valor hay en cada
+     * categoria (GROUP BY). *
+     */
+    public List<ResumenCategoria> resumenPorCategoria() throws SQLException {
+        String sql = "SELECT c.nombre AS categoria, "
+                + " COUNT(p.id_producto) AS productos, "
+                + " COALESCE(SUM(p.stock), 0) AS unidades, "
+                + " COALESCE(SUM(p.stock * p.precio), 0) AS valor "
+                + "FROM categoria c "
+                + "LEFT JOIN producto p ON p.id_categoria = c.id_categoria AND p.activo = 1 "
+                + "WHERE c.activo = 1 "
+                + "GROUP BY c.id_categoria, c.nombre "
+                + "ORDER BY valor DESC";
+        List<ResumenCategoria> lista = new ArrayList<>();
+        try (Connection con = Conexion.obtener(); PreparedStatement ps = con.prepareStatement(sql); ResultSet rs = ps.executeQuery()) {
+            while (rs.next()) {
+                ResumenCategoria r = new ResumenCategoria();
+                r.setCategoria(rs.getString("categoria"));
+                r.setProductos(rs.getInt("productos"));
+                r.setUnidades(rs.getInt("unidades"));
+                r.setValor(rs.getBigDecimal("valor"));
+                lista.add(r);
+            }
+        }
+        return lista;
+    }
+
+    /**
+     * Convierte la fila actual del ResultSet en un objeto Categoria.
+     */
+    private Categoria mapear(ResultSet rs) throws SQLException {
+        Categoria c = new Categoria();
+        c.setIdCategoria(rs.getInt("id_categoria"));
+        c.setNombre(rs.getString("nombre"));
+        c.setDescripcion(rs.getString("descripcion"));
+        c.setActivo(rs.getBoolean("activo"));
+        return c;
+    }
 }

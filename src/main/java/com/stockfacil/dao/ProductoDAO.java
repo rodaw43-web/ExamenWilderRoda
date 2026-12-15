@@ -29,6 +29,20 @@ public class ProductoDAO {
         }
         return lista;
     }
+    
+    public List<Producto> listarActivos() throws SQLException{
+        String sql = SELECT_BASE + "WHERE P.Activo = 1 ORDER BY P.NOMBRE";
+        List<Producto> lista = new ArrayList<>();
+        
+        try (Connection con = Conexion.obtener();
+                PreparedStatement ps = con.prepareStatement(sql);
+                ResultSet rs = ps.executeQuery()){
+            while (rs.next()){
+                lista.add(mapear(rs));
+            }
+        }
+        return lista;
+    }
 
     public Producto buscarPorId(int id) throws SQLException {
         String sql = SELECT_BASE + "WHERE p.id_producto = ?";
@@ -86,6 +100,21 @@ public class ProductoDAO {
             ps.setInt(1, id);
             ps.executeUpdate();
         }
+    }
+    
+    /** Semana 12, reporte 1 (RN-06): productos activos con stock bajo, los más urgentes primero **/
+    public List<Producto> listarStockBajo() throws SQLException{
+        String sql = SELECT_BASE + "WHERE p.activo = 1 AND p.stock <= p.stock_minimo "
+                + "ORDER BY (p.stock - p.stock_minimo), p.nombre";
+        List<Producto> lista = new ArrayList<>();
+        try (Connection con = Conexion.obtener();
+                PreparedStatement ps = con.prepareStatement(sql);
+                ResultSet rs = ps.executeQuery()){
+            while (rs.next()){
+                lista.add(mapear(rs));
+            }
+        }
+        return lista;
     }
 
     private Producto mapear(ResultSet rs) throws SQLException {

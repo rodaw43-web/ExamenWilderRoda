@@ -45,7 +45,7 @@ public class CategoriaServlet extends HttpServlet {
                if (buscar != null && !buscar.isBlank()){
                    req.setAttribute("categorias", dao.buscar(buscar.trim()));
                } else {
-                   req.setAttribute("categorias", dao.lista());
+                   req.setAttribute("categorias", dao.listar());
                }
                mostrar("categorias/lista", req, resp);
             }
