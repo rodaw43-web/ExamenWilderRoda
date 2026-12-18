@@ -6,7 +6,14 @@
 
 <div class="d-flex justify-content-between align-items-center mb-2">
     <h2 class="h5 mb-0">Productos con stock bajo</h2>
-    <a class="btn btn-sm btn-success" href="excel?reporte=stockBajo">Exportar a Excel</a>
+    <div class="d-flex gap-2">
+        <a class="btn btn-sm btn-success" href="excel?reporte=stockBajo">
+            <i class="bi bi-file-earmark-excel me-1"></i> Exportar a Excel
+        </a>
+        <a class="btn btn-sm btn-primary" href="pdf">
+            <i class="bi bi-file-earmark-pdf me-1"></i> Exportar a PDF
+        </a>
+    </div>
 </div>
 
 <table class="table table-sm bg-white mb-5">

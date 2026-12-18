@@ -1,0 +1,123 @@
+
+/* 
+    Created on : 15 dic 2026, 1:10:26 p.m.
+    Author     : User
+*/
+@import url('https://googleapis.com');
+
+:root {
+    --color-azul: #1E3A8A;   /* Color 1: Menu y titulos */
+    --color-azul-oscuro: #172554;
+    --color-rojo: #DC2626;  /* Color 2: Botones y acentos */
+    --color-rojo-hover: #B91C1C;
+    --color-gris: #475569;  /* Color 3: Textos secundarios y bordes */
+    --color-fondo: #F1F5F9; /* Gris claro para el fondo */
+}
+
+/* Menu de navegacion con color azul */
+body{
+    font-family: 'Poppins', sans-serif !important;
+    background-color: var(--color-fondo) !important;
+    color: #1E293B;
+}
+
+.navbar-personalizado {
+    background-color: var(--color-azul) !important;
+    border-bottom: 4px solid var(--color-rojo);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.navbar-personalizado .navbar-brand {
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: #FFFFFF !important;
+}
+
+.navbar-personalizado .nav-link {
+    color: rgba(255, 255, 255, 0.85) !important;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.navbar-personalizado .nav-link:hover {
+    color: #FFFFFF !important;
+    border-bottom: 2px solid var(--color-rojo);
+}
+
+/* Titulos del sistema con los colores azul y el gris */
+h1 .h1, h2, .h2, h3, .h3, h4, .h4 {
+    color: var(--color-azul);
+    font-weight: 700;
+}
+
+.text-muted {
+    color: var(--color-gris) !important;
+}
+
+/* Botones principales con el color rojo */
+.btn-primary {
+    background-color: var(--color-rojo) !important;
+    border-color: var(--color-rojo) !important;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.btn-primary:hover, .btn-primary:focus {
+    background-color: var(--color-rojo-hover) !important;
+    border-color: var(--color-rojo-hover) !important;
+}
+
+/* Tarjetas del modulo en el inicio */
+.tarjeta-modulo {
+    border: 1px solid #CBD5E1;
+    border-top: 4px solid var(--color-azul);
+    border-radius: 10px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-top-color 0.2s ease;
+    background-color: #FFFFFF;
+}
+
+.tarjeta-modulo:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(30, 58, 138, 0.12);
+    border-top-color: var(--color-rojo);
+}
+
+.icono-modulo {
+    width: 56px;
+    height: 56px;
+    background-color: #EFF6FF;
+    color: var(--color-azul);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    font-size: 1.75rem;
+    margin-bottom: 1rem;
+    border: 1px solid #BFDBFE;
+}
+
+.tarjeta-modulo:hover .icono-modulo {
+    background-color: var(--color-rojo);
+    color: #FFFFFF;
+    border-color: var(--color-rojo);
+}
+
+/* Logo en barra y en el login */
+.logo-navbar {
+    height: 36px;
+    width: auto;
+    border-radius: 6px;
+    background-color: #FFFFFF;
+    padding: 2px;
+}
+
+.logo-navbar {
+    height: 83px;
+    width: auto;
+    margin-bottom: 12px;
+}
+
+.logo-login {
+    height: 85px !important;
+    width: auto !important;
+    margin-bottom: 12px;
+}

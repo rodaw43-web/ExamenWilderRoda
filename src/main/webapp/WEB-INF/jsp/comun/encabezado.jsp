@@ -4,15 +4,20 @@
 <html lang="es">
     <head>
         <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>StockFácil</title>
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Comercial Roca Azul - Gestion de Inventario</title>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.css">
+        <link rel="stylesheet" href="${pageContext.request.contextPath}/css/estilos.css">
     </head>
     <body class="bg-light">
         <%-- Semana 6: menú sin login. En las semanas 10 y 11 se agregan la sesión y los roles. --%>
-        <nav class="navbar navbar-expand navbar-dark bg-dark mb-4">
+        <nav class="navbar navbar-expand navbar-dark navbar-personalizado mb-4">
             <div class="container">
-                <a class="navbar-brand" href="${pageContext.request.contextPath}/">StockFácil</a>
+                <a class="navbar-brand d-flex align-items-center gap-2" href="${pageContext.request.contextPath}/">
+                    <img src="${pageContext.request.contextPath}/img/logo.png" alt="Logo" class="logo-navbar">
+                    <span>Comercial Roca Azul</span>
+                </a>
 
                 <c:if test="${not empty sessionScope.usuario}">
 
@@ -24,18 +29,17 @@
 
                         <c:if test="${sessionScope.usuario.rol == 'ADMIN'}">
                             <%-- Semana 10: el menu solo aparece si hay alguien con secion. Semana 11 y 12: Usuarios y reportes solo para ADMIN --%>
-                            <c:if test="${sessionScope.usuario.rol == 'ADMIN'}">
-                                <li class="nav-item"><a class="nav-link" href="${pageContext.request.contextPath}/usuarios">Usuarios</a></li>
-                                <li class="nav-item"><a class="nav-link" href="${pageContext.request.contextPath}/reportes">Reportes</a></li>
-                                </c:if>
-                        </ul>
+                            <li class="nav-item"><a class="nav-link" href="${pageContext.request.contextPath}/usuarios">Usuarios</a></li>
+                            <li class="nav-item"><a class="nav-link" href="${pageContext.request.contextPath}/reportes">Reportes</a></li>
+                            </c:if>
+                    </ul>
 
-                        <span class="navbar-text me-3">
-                            <c:out value="${sessionScope.usuario.nombre}"/> (<c:out value="${sessionScope.usuario.rol}"/>)
-                        </span>
-                        <a class="btn btn-outline-light btn-sm" href="${pageContext.request.contextPath}/logout">Salir</a>
-                    </c:if>
-                </c:if>        
+                    <span class="navbar-text text-white me-3">
+                        <i class="bi bi-person-circle me-1"></i>
+                        <c:out value="${sessionScope.usuario.nombre}"/> (<c:out value="${sessionScope.usuario.rol}"/>)
+                    </span>
+                    <a class="btn btn-outline-light btn-sm" href="${pageContext.request.contextPath}/logout">Salir</a>
+                </c:if>       
             </div>
         </nav>
         <main class="container"></main>

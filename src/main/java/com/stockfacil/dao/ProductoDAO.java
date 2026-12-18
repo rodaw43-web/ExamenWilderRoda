@@ -30,6 +30,37 @@ public class ProductoDAO {
         return lista;
     }
     
+    public List<Producto> buscar(String texto, int idCategoria) throws SQLException {
+        StringBuilder sql = new StringBuilder(SELECT_BASE + " WHERE 1=1 ");
+        List<Object> params = new ArrayList<>();
+        
+        if (texto != null && !texto.trim().isEmpty()) {
+            sql.append("AND (p.nombre LIKE ? OR p.codigo LIKE ?)");
+            String patron = "%" + texto.trim() + "%";
+            params.add(patron);
+            params.add(patron);
+        }
+        if (idCategoria > 0) {
+            sql.append("AND p.id_categoria = ? ");
+            params.add(idCategoria);
+        }
+        
+        sql.append("ORDER BY p.nombre");
+        
+        List<Producto> lista = new ArrayList<>();
+        try (Connection con = Conexion.obtener(); PreparedStatement ps = con.prepareCall(sql.toString())) {
+            for (int i = 0; i < params.size(); i++) {
+                ps.setObject(i + 1, params.get(i));
+            }
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    lista.add(mapear(rs));
+                }
+            }
+        }
+        return lista;
+    }
+    
     public List<Producto> listarActivos() throws SQLException{
         String sql = SELECT_BASE + "WHERE P.Activo = 1 ORDER BY P.NOMBRE";
         List<Producto> lista = new ArrayList<>();
